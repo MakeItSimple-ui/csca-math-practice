@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 4. Дробные неравенства, модуль и ОДЗ — CSCA</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f7fa;--card:#fff;--text:#17202b;--muted:#47586b;--line:#d6e0ea;--accent:#1754a2;--tint:#eaf2fe}
+@media(prefers-color-scheme:dark){:root{--bg:#101820;--card:#18232e;--text:#ecf1f8;--muted:#b3c2d4;--line:#364556;--accent:#9dc6ff;--tint:#20354e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.6 system-ui,sans-serif}
+main{width:min(48rem,100% - 2rem);margin:2rem auto 4rem}h1{font-size:clamp(1.85rem,5vw,2.7rem);line-height:1.13;text-wrap:balance;margin:.25rem 0 .75rem}
+h2{font-size:1.4rem;line-height:1.25;margin:0 0 .75rem}h3{font-size:1.08rem;margin:1.25rem 0 .3rem}
+p,ol,ul{margin:.65rem 0}li+li{margin-top:.45rem}.course,summary{font-weight:650;color:var(--accent)}.intro,.note{color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:.45rem .7rem;margin:1.2rem 0}a{color:var(--accent);text-underline-offset:.16em}nav a{background:var(--card);border:1px solid var(--line);border-radius:.5rem;padding:.38rem .65rem}
+section{margin:1rem 0;padding:clamp(1rem,4vw,1.55rem);background:var(--card);border:1px solid var(--line);border-radius:.85rem;scroll-margin-top:1rem}
+details{margin:.8rem 0;background:var(--tint);padding:.65rem .85rem;border-radius:.5rem}summary{cursor:pointer}summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.formula{white-space:nowrap;font-variant-numeric:lining-nums}.signs{width:100%;border-collapse:collapse;font-size:.95rem;text-align:center;margin:.7rem 0}
+.signs th,.signs td{padding:.32rem .15rem;border-bottom:1px solid var(--line)}.signs td{font-weight:650}
+.tasks{padding-left:1.45rem}.tasks li::marker{font-weight:650;color:var(--accent)}
+@media print{body{background:#fff;color:#000}main{width:100%;margin:0}nav{display:none}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="course">CSCA · Урок 4</p>
+<h1>Дробные неравенства, модуль и ОДЗ</h1>
+<p class="intro">Решай в GoodNotes или на бумаге. Для неравенств рисуй числовую прямую и объясняй, какие точки входят в ответ.</p>
+<nav aria-label="Темы урока">
+<a href="#warmup">Разминка</a><a href="#fractions">Дроби</a><a href="#absolute">Модуль</a><a href="#domain">ОДЗ</a><a href="#test">Мини-тест</a>
+</nav>
+</header>
+
+<section id="warmup">
+<h2>Разминка. Вспоминаем метод интервалов</h2>
+<p>Если разбираем домашку, открой свои решения и выбери две задачи, где пришлось попробовать ещё раз. <a href="../">Открыть домашку после урока 3</a></p>
+<ol class="tasks">
+<li>Реши <span class="formula">(x − 2)(x + 3) ≤ 0</span>. Отметь корни, возьми пробное число на каждом промежутке и реши, входят ли корни в ответ.</li>
+<li>Если нужно повторить ещё раз, реши <span class="formula">(x + 1)(x − 4) &gt; 0</span>.</li>
+</ol>
+</section>
+
+<section id="fractions">
+<h2>Дробно-рациональные неравенства</h2>
+<p>Сравним с нулём дробь <strong class="formula">(x − 2)/(x + 3) ≤ 0</strong>. При каком x дробь равна нулю? Какой x нельзя подставить?</p>
+<details>
+<summary>Разобрать пример</summary>
+<ol>
+<li>Записываем ОДЗ <span class="formula">x ≠ −3</span>. В точке −3 знаменатель равен нулю. При <span class="formula">x = 2</span> дробь равна нулю.</li>
+<li>Разбиваем ось точками −3 и 2. Проверяем по одному числу на каждом промежутке.</li>
+</ol>
+<table class="signs" aria-label="Знаки дроби на промежутках">
+<thead><tr><th scope="col">Промежуток</th><th scope="col">(−∞; −3)</th><th scope="col">(−3; 2)</th><th scope="col">(2; +∞)</th></tr></thead>
+<tbody><tr><th scope="row">Пробное x</th><td>−4</td><td>0</td><td>3</td></tr><tr><th scope="row">Знак дроби</th><td>+</td><td>−</td><td>+</td></tr></tbody>
+</table>
+<p>Подходит отрицательный промежуток и точка 2, где дробь равна нулю. Ответ <strong>(−3; 2]</strong>.</p>
+</details>
+<p class="note">Если справа есть число, перенеси его влево и приведи к одной дроби. Прежде чем умножать неравенство на выражение с x, выясни его знак.</p>
+<h3>Задачи</h3>
+<ol class="tasks" start="3">
+<li>Вместе решите <span class="formula">(x + 1)/(x − 4) ≥ 0</span>. Объясни, какие скобки стоят у −1 и 4.</li>
+<li>Реши самостоятельно <span class="formula">(x − 1)/(x + 2) &lt; 0</span>.</li>
+<li>Дополнительно реши <span class="formula">2/(x − 1) ≥ 1</span>.</li>
+</ol>
+</section>
+
+<section id="absolute">
+<h2>Неравенства с модулем</h2>
+<p>Выражение <span class="formula">|x − 2|</span> показывает расстояние от x до 2. Нарисуй ось, отметь 2 и отложи по три единицы в обе стороны.</p>
+<details>
+<summary>Сравнить два случая</summary>
+<p><strong>|x − 2| ≤ 3.</strong> Подходят точки на расстоянии не больше трёх. Получаем <span class="formula">−1 ≤ x ≤ 5</span> и ответ <span class="formula">[−1; 5]</span>.</p>
+<p><strong>|x − 2| &gt; 3.</strong> Подходят точки дальше трёх единиц. Получаем <span class="formula">x &lt; −1</span> или <span class="formula">x &gt; 5</span>. Ответ <span class="formula">(−∞; −1) ∪ (5; +∞)</span>.</p>
+</details>
+<p class="note">Если <span class="formula">a &gt; 0</span>, то из <span class="formula">|u| ≤ a</span> получаем <span class="formula">−a ≤ u ≤ a</span>. Из <span class="formula">|u| ≥ a</span> получаем <span class="formula">u ≤ −a</span> или <span class="formula">u ≥ a</span>. При строгом знаке крайние точки исключаются.</p>
+<h3>Задачи</h3>
+<ol class="tasks" start="6">
+<li>Вместе решите <span class="formula">|2x + 1| &lt; 5</span> через двойное неравенство.</li>
+<li>Реши самостоятельно <span class="formula">|x + 3| ≥ 2</span>. Отметь центр и границы на оси.</li>
+<li>Найди решения двух неравенств <span class="formula">|x − 4| &lt; 0</span> и <span class="formula">|x − 4| ≤ 0</span>.</li>
+</ol>
+</section>
+
+<section id="domain">
+<h2>Область определения функции</h2>
+<p>Область определения (по-английски <em>domain</em>) — все значения x, которые можно подставить в формулу. ОДЗ означает «область допустимых значений».</p>
+<ul>
+<li>Знаменатель дроби должен быть отличен от нуля.</li>
+<li>Под квадратным корнем допустим ноль. Если сам корень стоит в знаменателе, под ним должно быть строго положительное число.</li>
+<li>Если условий несколько, берём их пересечение.</li>
+</ul>
+<h3>Задачи</h3>
+<ol class="tasks" start="9">
+<li>Вместе найдите область определения <span class="formula">f(x) = 1/(x² − 9)</span>.</li>
+<li lang="en">Find the domain of <span class="formula">f(x) = √(2x − 6)</span>.</li>
+<li>Найди область определения <span class="formula">g(x) = √(x + 2)/(x − 1)</span>. Запиши оба ограничения и отметь их на оси.</li>
+<li>Дополнительно сравни области определения <span class="formula">√(x − 4)</span> и <span class="formula">1/√(x − 4)</span>.</li>
+</ol>
+</section>
+
+<section id="test">
+<h2>Мини-тест на английском</h2>
+<p>5 минут. В первой задаче отметь запрещённую точку на оси, в третьей выпиши оба ограничения.</p>
+<ol class="tasks" lang="en">
+<li>Solve <span class="formula">(x + 2)/(x − 3) ≤ 0</span>.</li>
+<li>Find the solution set of <span class="formula">|x − 1| &gt; 4</span>.</li>
+<li>Find the domain of <span class="formula">h(x) = √(x − 2)/(x − 5)</span>.</li>
+</ol>
+</section>
+</main>
+</body>
+</html>
