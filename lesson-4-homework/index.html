@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Домашнее задание после урока 4 — CSCA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Одна колонка карточек-вопросов, липкая шапка с таймером и прогрессом */
+:root{
+  --bg:#f5f7fa; --surface:#ffffff; --fg:#17202b; --muted:#5d6b7a; --line:#dde3ea;
+  --accent:#1f5fbf; --accent-soft:#e3ecfa; --on-accent:#ffffff;
+  --know:#1d7a4a; --guess:#a86a00; --no:#b3372f;
+  --font-d:"Space Grotesk",system-ui,sans-serif; --font-b:"Inter",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f141a; --surface:#18202a; --fg:#e7edf3; --muted:#93a1b0; --line:#2a3542;
+  --accent:#6ea0ec; --accent-soft:#1d2c44; --on-accent:#0f141a;
+  --know:#4fc188; --guess:#e2a63b; --no:#ef7a70; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f141a; --surface:#18202a; --fg:#e7edf3; --muted:#93a1b0; --line:#2a3542;
+  --accent:#6ea0ec; --accent-soft:#1d2c44; --on-accent:#0f141a;
+  --know:#4fc188; --guess:#e2a63b; --no:#ef7a70; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-b);font-size:16px;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding-block:0 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar-in{max-width:720px;margin:0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.timer{font-family:var(--font-d);font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums}
+.timer.low{color:var(--no)}
+.prog{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.9rem}
+.meter{height:3px;background:var(--line)}.meter>i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+h1{font-family:var(--font-d);font-size:1.7rem;line-height:1.2;margin:28px 0 8px;text-wrap:balance}
+.intro{color:var(--muted);margin:0 0 8px}
+.rules{display:grid;gap:6px;margin:16px 0 24px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;font-size:.95rem}
+.rules b{font-weight:600}
+.k{color:var(--know);font-weight:600}.g{color:var(--guess);font-weight:600}.n{color:var(--no);font-weight:600}
+.qs{display:grid;gap:14px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px}
+.q.done{border-color:var(--accent)}
+.qh{display:flex;gap:10px;align-items:baseline}
+.num{font-family:var(--font-d);font-weight:700;color:var(--accent);min-width:2ch;font-variant-numeric:tabular-nums}
+.text{margin:0;min-width:0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:480px){.opts{grid-template-columns:1fr}}
+button{font:inherit;color:inherit;cursor:pointer}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:transparent;min-width:0}
+.opt .L{font-family:var(--font-d);font-weight:700;color:var(--muted);flex:none}
+.opt:hover{border-color:var(--accent)}
+.opt[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.opt[aria-pressed="true"] .L{color:var(--on-accent)}
+.marks{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.85rem;color:var(--muted)}
+.mk{padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:transparent;font-size:.85rem}
+.mk[data-m="З"][aria-pressed="true"]{background:var(--know);border-color:var(--know);color:var(--on-accent)}
+.mk[data-m="У"][aria-pressed="true"]{background:var(--guess);border-color:var(--guess);color:var(--on-accent)}
+.mk[data-m="Н"][aria-pressed="true"]{background:var(--no);border-color:var(--no);color:var(--on-accent)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:10px;padding:12px 20px;font-weight:600}
+.ghost{background:transparent;border:1px solid var(--line);border-radius:10px;padding:10px 16px}
+.finish{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap}
+.result{margin-top:24px;background:var(--surface);border:1px solid var(--accent);border-radius:12px;padding:16px;display:grid;gap:12px}
+.result h2{font-family:var(--font-d);margin:0;font-size:1.3rem}
+textarea{width:100%;box-sizing:border-box;min-height:140px;font:14px/1.4 ui-monospace,Menlo,monospace;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:10px}
+.small{font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>
+.wrap{padding-top:8px}
+.sec{font-family:var(--font-d);font-size:1.3rem;margin:32px 0 6px}
+.sub{color:var(--muted);margin:0 0 14px}
+.vids{display:grid;gap:10px;counter-reset:v}
+.vid{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:inherit;text-decoration:none}
+.vid:hover{border-color:var(--accent)}
+.vid .n{font-family:var(--font-d);font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.vid .t{min-width:0}.vid .t b{display:block;font-weight:600}.vid .t span{font-size:.85rem;color:var(--muted)}
+.vid .go{font-size:.85rem;color:var(--accent);white-space:nowrap}
+.block{font-family:var(--font-d);font-size:1.05rem;margin:22px 0 10px;color:var(--muted)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=text]{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 12px;width:9em;max-width:100%}
+input[type=text]:focus{outline:2px solid var(--accent);outline-offset:1px}
+.chk{background:transparent;border:1px solid var(--accent);color:var(--accent);border-radius:8px;padding:8px 14px;font-weight:600}
+.fb{font-size:.9rem;font-weight:600}
+.fb.ok{color:var(--know)}.fb.bad{color:var(--no)}
+.show{background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;font-size:.85rem}
+.q.ok{border-color:var(--know)}.q.bad{border-color:var(--no)}
+.opt.okc{background:var(--know);border-color:var(--know);color:var(--on-accent)}
+.opt.badc{background:var(--no);border-color:var(--no);color:var(--on-accent)}
+.opt.okc .L,.opt.badc .L{color:var(--on-accent)}
+.hint{font-size:.85rem;color:var(--muted)}
+.sticky{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--line);margin-top:24px;padding-block:12px calc(12px + env(safe-area-inset-bottom,0px))}
+.sticky .in{max-width:720px;margin:0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+</style>
+<style>[hidden]{display:none!important}</style>
+</head>
+<body>
+<main class="wrap">
+<h1>Домашнее задание после урока 4</h1>
+<p class="intro">Формулы сокращённого умножения, дробные неравенства, модуль и ОДЗ</p>
+
+<h2 class="sec">Выучи три формулы наизусть</h2>
+<p>Перепиши формулы, закрой подсказку и запиши их по памяти. Потом проверь себя на задачах 1–8 и 9–16: в первом блоке раскрой скобки, во втором собери выражения обратно.</p>
+<div class="rules">
+<b>(a + b)² = a² + 2ab + b²</b>
+<b>(a − b)² = a² − 2ab + b²</b>
+<b>a² − b² = (a − b)(a + b)</b>
+</div>
+<p class="sub">В квадрате разности последний член положительный. Например, (2x − 3)² = 4x² − 12x + 9.</p>
+<details class="rules">
+<summary>Ещё четыре формулы с кубами · к задачам 25–28</summary>
+<div>(a + b)³ = a³ + 3a²b + 3ab² + b³</div>
+<div>(a − b)³ = a³ − 3a²b + 3ab² − b³</div>
+<div>a³ + b³ = (a + b)(a² − ab + b²)</div>
+<div>a³ − b³ = (a − b)(a² + ab + b²)</div>
+</details>
+<h2 class="sec">Видео для повторения</h2>
+<p class="sub">Если забыл, откуда берётся 2ab, начни с первого видео.</p>
+<div class="vids" id="vids"></div>
+
+<h2 class="sec">Задания</h2>
+<p class="sub">40 задач. № 1–24 и 29–40 — основная часть. № 25–28 с кубами — дополнительно. Сначала решай на бумаге или в GoodNotes, потом выбирай вариант. Перед решением дробных неравенств выписывай ОДЗ. В конце скопируй итог для преподавателя.</p>
+<div id="tasks"></div>
+
+<section class="result" id="result" hidden>
+<h2>Итог</h2>
+<p class="small" id="summary"></p>
+<textarea id="out" readonly></textarea>
+<div class="finish" style="margin-top:0"><button class="primary" id="copyBtn" type="button">Скопировать итог</button><span class="small" id="copied"></span></div>
+<p class="small">Отправь скопированный текст преподавателю вместе с фото тетради.</p>
+</section>
+</main>
+<div class="sticky"><div class="in"><span class="prog" id="prog">Решено 0 из 40</span><button class="primary" id="finishBtn" type="button">Готово, показать итог</button></div></div>
+<script>
+const VIDS = [["Квадрат суммы, квадрат разности и разность квадратов", "Разбор с примерами · нужная часть до 16:14", "https://rutube.ru/video/012cda84101d1b8257f5556a4975b3d4/"], ["Все семь формул и примеры", "Дополнительно · формулы с кубами с 43:33", "https://rutube.ru/video/6da00c38d0accd9132c51b221d6306ff/"]];
+const T = [["Раскрой скобки", "Раскрой (x + 3)².", "c", 1, ["x² + 9", "x² + 6x + 9", "x² − 6x + 9", "x² + 3x + 9"]], ["Раскрой скобки", "Раскрой (x − 5)².", "c", 3, ["x² − 25", "x² + 25", "x² + 10x + 25", "x² − 10x + 25"]], ["Раскрой скобки", "Expand (2x + 3)².", "c", 2, ["4x² + 6x + 9", "4x² − 12x + 9", "4x² + 12x + 9", "2x² + 12x + 9"]], ["Раскрой скобки", "Раскрой (3x − 2)².", "c", 1, ["9x² − 4", "9x² − 12x + 4", "9x² − 6x + 4", "9x² + 12x + 4"]], ["Раскрой скобки", "Упрости (x − 7)(x + 7).", "c", 3, ["x² + 49", "x² + 14x + 49", "x² − 14x + 49", "x² − 49"]], ["Раскрой скобки", "Expand (4x + 1)(4x − 1).", "c", 0, ["16x² − 1", "4x² − 1", "16x² − 8x + 1", "16x² + 1"]], ["Раскрой скобки", "Раскрой (2a − 5b)².", "c", 0, ["4a² − 20ab + 25b²", "4a² + 20ab + 25b²", "4a² − 10ab + 25b²", "4a² + 25b²"]], ["Раскрой скобки", "Раскрой (3a + 4b)².", "c", 0, ["9a² + 24ab + 16b²", "9a² − 24ab + 16b²", "9a² + 12ab + 16b²", "9a² + 16b²"]], ["Разложи на множители", "Разложи x² − 36.", "c", 1, ["(x − 6)²", "(x − 6)(x + 6)", "(x + 6)²", "(x − 36)(x + 36)"]], ["Разложи на множители", "Factor 9x² − 25.", "c", 2, ["(3x − 5)²", "(9x − 5)(x + 5)", "(3x − 5)(3x + 5)", "(9x − 25)(x + 1)"]], ["Разложи на множители", "Сверни x² + 8x + 16 в квадрат.", "c", 2, ["(x + 8)²", "(x − 4)²", "(x + 4)²", "(x + 2)²"]], ["Разложи на множители", "Сверни x² − 14x + 49 в квадрат.", "c", 1, ["(x − 49)²", "(x − 7)²", "(x − 14)²", "(x + 7)²"]], ["Разложи на множители", "Factor 4x² + 20x + 25.", "c", 2, ["(4x + 5)²", "(2x − 5)²", "(2x + 5)²", "(2x + 10)²"]], ["Разложи на множители", "Factor 25x² − 30x + 9.", "c", 3, ["(5x + 3)²", "(25x − 3)²", "(5x − 9)²", "(5x − 3)²"]], ["Разложи на множители", "Разложи 49a² − 4b².", "c", 1, ["(49a − 4b)(a + b)", "(7a − 2b)(7a + 2b)", "(7a + 2b)²", "(7a − 2b)²"]], ["Разложи на множители", "Разложи x⁴ − 16 на множители над ℝ.", "c", 1, ["(x − 2)²(x + 2)²", "(x − 2)(x + 2)(x² + 4)", "(x² − 4)²", "(x − 4)(x + 4)"]], ["Примени формулу", "Найди коэффициент при x в (5x − 3)².", "c", 2, ["30", "−15", "−30", "15"]], ["Примени формулу", "Найди k, если x² + kx + 64 = (x + 8)².", "c", 2, ["−16", "8", "16", "64"]], ["Примени формулу", "Упрости (x + 4)² − (x − 4)².", "c", 1, ["32", "16x", "8x", "0"]], ["Примени формулу", "Упрости (2x + 3)² − (4x² + 9).", "c", 2, ["12x + 9", "6x", "12x", "0"]], ["Примени формулу", "Вычисли 49² через (50 − 1)².", "c", 3, ["2301", "2501", "2499", "2401"]], ["Примени формулу", "Вычисли 98 · 102 через разность квадратов.", "c", 3, ["10004", "10000", "9998", "9996"]], ["Примени формулу", "Solve x² − 8x + 16 = 0.", "c", 0, ["{4}", "{−4, 4}", "∅", "{−4}"]], ["Примени формулу", "Реши (3x − 1)² − 25 = 0.", "c", 0, ["{−4/3, 2}", "{2}", "{−2, 4/3}", "{−4/3, 5/3}"]], ["Дополнительно · формулы с кубами", "Раскрой (x + 2)³.", "c", 2, ["x³ + 8", "x³ + 6x² + 6x + 8", "x³ + 6x² + 12x + 8", "x³ + 2x² + 4x + 8"]], ["Дополнительно · формулы с кубами", "Expand (x − 3)³.", "c", 1, ["x³ + 9x² + 27x − 27", "x³ − 9x² + 27x − 27", "x³ − 27", "x³ − 9x² − 27x − 27"]], ["Дополнительно · формулы с кубами", "Разложи x³ − 8.", "c", 2, ["(x − 2)(x² − 2x + 4)", "(x + 2)(x² + 2x + 4)", "(x − 2)(x² + 2x + 4)", "(x − 2)³"]], ["Дополнительно · формулы с кубами", "Factor x³ + 27.", "c", 0, ["(x + 3)(x² − 3x + 9)", "(x + 3)(x² + 3x + 9)", "(x + 3)³", "(x − 3)(x² + 3x + 9)"]], ["Дробно-рациональные неравенства", "Реши (x + 3)/(x − 4) ≤ 0.", "c", 3, ["(−∞; −3] ∪ (4; +∞)", "[−3; 4]", "(−3; 4]", "[−3; 4)"]], ["Дробно-рациональные неравенства", "Solve (x² − 16)/(x − 4) ≥ 0.", "c", 2, ["(−4; 4) ∪ (4; +∞)", "[4; +∞)", "[−4; 4) ∪ (4; +∞)", "[−4; +∞)"]], ["Дробно-рациональные неравенства", "Реши (x² − 4x + 4)/(x² − 9) ≤ 0.", "c", 3, ["{2}", "[−3; 3]", "(−3; 2) ∪ (2; 3)", "(−3; 3)"]], ["Дробно-рациональные неравенства", "Solve 2/(x + 1) > 1.", "c", 0, ["(−1; 1)", "(−∞; −1) ∪ (1; +∞)", "[−1; 1)", "(−1; 1]"]], ["Неравенства с модулем", "Реши ∣x − 3∣ ≤ 4.", "c", 1, ["(−∞; −1] ∪ [7; +∞)", "[−1; 7]", "(−1; 7)", "[−7; 1]"]], ["Неравенства с модулем", "Solve ∣2x + 3∣ < 5.", "c", 3, ["[−4; 1]", "(−1; 4)", "(−∞; −4) ∪ (1; +∞)", "(−4; 1)"]], ["Неравенства с модулем", "Реши ∣x + 2∣ ≥ 3.", "c", 2, ["(−∞; −1] ∪ [5; +∞)", "(−∞; −5) ∪ (1; +∞)", "(−∞; −5] ∪ [1; +∞)", "[−5; 1]"]], ["Неравенства с модулем", "Solve ∣3x − 2∣ ≤ 0.", "c", 1, ["∅", "{2/3}", "{−2/3}", "[−2/3; 2/3]"]], ["Область определения", "Найди ОДЗ f(x) = 1/(x² − 25).", "c", 0, ["ℝ ∖ {−5, 5}", "(−5; 5)", "(−∞; −5] ∪ [5; +∞)", "ℝ ∖ {5}"]], ["Область определения", "Find the domain of f(x) = √(x² − 9).", "c", 0, ["(−∞; −3] ∪ [3; +∞)", "[−3; 3]", "ℝ ∖ {−3, 3}", "(−∞; −3) ∪ (3; +∞)"]], ["Область определения", "Найди ОДЗ f(x) = 1/√(x² − 16).", "c", 2, ["(−∞; −4] ∪ [4; +∞)", "(−4; 4)", "(−∞; −4) ∪ (4; +∞)", "ℝ ∖ {−4, 4}"]], ["Область определения", "Find the domain of f(x) = √(x + 4)/(x − 1).", "c", 0, ["[−4; 1) ∪ (1; +∞)", "(−4; 1) ∪ (1; +∞)", "[−4; 1]", "[−4; +∞)"]]];
+const L="ABCD";
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+const vids=document.getElementById("vids");
+VIDS.forEach(([t,s,u],i)=>{const a=el("a","vid");a.href=u;a.target="_blank";a.rel="noopener";
+  const tt=el("div","t");tt.append(el("b",null,t));if(s)tt.append(el("span",null,s));
+  a.append(el("span","n",i+1),tt,el("span","go","Смотреть"));vids.append(a)});
+const KEY="csca-l4-homework-v1";let st={};try{st=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+function num(s){s=String(s).trim().replace(/\s+/g,"").replace(/[−–—]/g,"-").replace(",",".");if(!s)return NaN;
+  const m=s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);if(m)return +m[1]/+m[2];return /^-?\d+(\.\d+)?$/.test(s)?+s:NaN}
+const fmt1=v=>{const fr={"0.5":"1/2","0.3333333333333333":"1/3"};return fr[String(v)]||String(v).replace(".",",").replace("-","−")};
+const fmtAns=v=>Array.isArray(v)?v.map(fmt1).join("; "):fmt1(v);
+function roots(s){const parts=String(s).split(/[;\s]+/).filter(Boolean);const out=parts.map(num);return out.some(isNaN)?null:out}
+function sameRoots(a,b){if(!a||a.length!==b.length)return false;const x=[...a].sort((p,q)=>p-q),y=[...b].sort((p,q)=>p-q);return x.every((v,i)=>Math.abs(v-y[i])<1e-9)}
+const tasks=document.getElementById("tasks");let lastBlock="";
+const cards=[];
+T.forEach((t,i)=>{
+  const [b,q,type,ans,opts]=t,n=i+1;
+  if(b!==lastBlock){tasks.append(el("h3","block",b));lastBlock=b}
+  const card=el("article","q");card.style.marginBottom="10px";
+  const hd=el("div","qh");hd.append(el("span","num",n),el("p","text",q));card.append(hd);
+  const fb=el("span","fb");const show=el("button","show","Показать ответ");show.type="button";
+  if(type==="n"||type==="r"){
+    const row=el("div","row");const inp=el("input");inp.type="text";inp.id="a"+n;inp.inputMode="decimal";inp.placeholder=type==="r"?"например 2; −3":"ответ";inp.autocomplete="off";
+    const c=el("button","chk","Проверить");c.type="button";
+    const check=()=>{let ok;
+      if(type==="r"){const r=roots(inp.value);if(!r){fb.className="fb bad";fb.textContent="Не понял ответ: корни через точку с запятой, например 2; −3";return}ok=sameRoots(r,ans)}
+      else{const v=num(inp.value);if(isNaN(v)){fb.className="fb bad";fb.textContent="Не понял ответ: впиши число или дробь вида 1/2";return}ok=Math.abs(v-ans)<1e-9}st[n]=st[n]||{};st[n].tries=(st[n].tries||0)+1;if(ok)st[n].ok=true;st[n].v=inp.value;save();paint(n)};
+    c.addEventListener("click",check);inp.addEventListener("keydown",e=>{if(e.key==="Enter")check()});
+    if(st[n]&&st[n].v)inp.value=st[n].v;
+    row.append(inp,c,fb);card.append(row);
+  }else{
+    const op=el("div","opts");opts.forEach((o,j)=>{const btn=el("button","opt");btn.type="button";btn.dataset.j=j;btn.append(el("span","L",L[j]),el("span",null,o));
+      btn.addEventListener("click",()=>{if(st[n]&&(st[n].ok||st[n].shown))return;st[n]=st[n]||{};st[n].tries=(st[n].tries||0)+1;st[n].last=j;if(j===ans && !st[n].shown)st[n].ok=true;save();paint(n)});op.append(btn)});
+    card.append(op,fb);
+  }
+  show.addEventListener("click",()=>{st[n]=st[n]||{};st[n].shown=true;save();paint(n)});
+  card.append(show);tasks.append(card);cards[n]=card;
+});
+function paint(n){
+  const [b,q,type,ans,opts]=T[n-1],s=st[n]||{},card=cards[n],fb=card.querySelector(".fb"),show=card.querySelector(".show");
+  card.classList.toggle("ok",!!s.ok);card.classList.toggle("bad",!s.ok&&!!s.tries);
+  if(type==="c"){card.querySelectorAll(".opt").forEach(x=>{const j=+x.dataset.j;x.classList.toggle("okc",(s.ok||s.shown)&&j===ans);x.classList.toggle("badc",!s.ok&&s.last===j&&j!==ans)})}
+  if(s.ok){fb.className="fb ok";fb.textContent="Верно"+(s.tries>1?" (с "+s.tries+"-й попытки)":"")}
+  else if(s.shown){fb.className="fb bad";fb.textContent="Ответ: "+(type!=="c"?fmtAns(ans):L[ans]+") "+opts[ans])}
+  else if(s.tries){fb.className="fb bad";fb.textContent="Неверно, попробуй ещё"}
+  else{fb.textContent=""}
+  show.hidden=!!s.ok||!!s.shown;
+  const done=T.filter((_,i)=>st[i+1]&&st[i+1].ok).length;document.getElementById("prog").textContent="Решено "+done+" из "+T.length}
+for(let n=1;n<=T.length;n++)paint(n);
+document.getElementById("finishBtn").addEventListener("click",()=>{
+  let first=0;const laterCorrect=[],wrong=[],shown=[],skip=[];const byBlock={};
+  T.forEach((t,i)=>{const n=i+1,s=st[n]||{};byBlock[t[0]]=byBlock[t[0]]||[0,0];byBlock[t[0]][1]++;
+    if(s.ok&&!s.shown){if(s.tries===1){first++;byBlock[t[0]][0]++}else{laterCorrect.push(n)}}
+    else if(s.shown)shown.push(n);else if(s.tries)wrong.push(n);else skip.push(n)});
+  const lines=["Урок 4, домашка","С первой попытки: "+first+" из "+T.length,"Решено после повторной попытки: "+(laterCorrect.join(", ")||"нет"),"Пока неверно: "+(wrong.join(", ")||"нет"),"Смотрел ответ: "+(shown.join(", ")||"нет"),"Не решал: "+(skip.join(", ")||"нет"),"По блокам (с первой попытки):"];
+  Object.entries(byBlock).forEach(([k,[a,b]])=>lines.push("  "+k+": "+a+"/"+b));
+  document.getElementById("out").value=lines.join("\n");
+  document.getElementById("summary").textContent="С первой попытки "+first+" из "+T.length+" задач, включая дополнительные. Отправь итог преподавателю.";
+  const r=document.getElementById("result");r.hidden=false;r.scrollIntoView({behavior:"smooth",block:"start"})});
+document.getElementById("copyBtn").addEventListener("click",()=>{const t=document.getElementById("out"),c=document.getElementById("copied");
+  navigator.clipboard.writeText(t.value).then(()=>{c.textContent="Скопировано"},()=>{t.focus();t.select();c.textContent="Выдели текст и скопируй вручную"})});
+</script>
+</body>
+</html>
