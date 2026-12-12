@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 5. Функции и графики — CSCA</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f7fa;--card:#fff;--text:#17202b;--muted:#47586b;--line:#d6e0ea;--accent:#1754a2;--tint:#eaf2fe}
+@media(prefers-color-scheme:dark){:root{--bg:#101820;--card:#18232e;--text:#ecf1f8;--muted:#b3c2d4;--line:#364556;--accent:#9dc6ff;--tint:#20354e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.6 system-ui,sans-serif}
+main{width:min(48rem,100% - 2rem);margin:2rem auto 4rem}h1{font-size:clamp(1.85rem,5vw,2.7rem);line-height:1.13;text-wrap:balance;margin:.25rem 0 .75rem}
+h2{font-size:1.4rem;line-height:1.25;margin:0 0 .75rem}h3{font-size:1.08rem;margin:1.25rem 0 .3rem}
+p,ol,ul{margin:.65rem 0}li+li{margin-top:.45rem}.course,summary{font-weight:650;color:var(--accent)}.intro,.note{color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:.45rem .7rem;margin:1.2rem 0}a{color:var(--accent);text-underline-offset:.16em}nav a{background:var(--card);border:1px solid var(--line);border-radius:.5rem;padding:.38rem .65rem}
+section{margin:1rem 0;padding:clamp(1rem,4vw,1.55rem);background:var(--card);border:1px solid var(--line);border-radius:.85rem;scroll-margin-top:1rem}
+details{margin:.8rem 0;background:var(--tint);padding:.65rem .85rem;border-radius:.5rem}summary{cursor:pointer}summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.formula{white-space:nowrap;font-variant-numeric:lining-nums}.signs{width:100%;border-collapse:collapse;font-size:.95rem;text-align:center;margin:.7rem 0}
+.signs th,.signs td{padding:.32rem .15rem;border-bottom:1px solid var(--line)}.signs td{font-weight:650}
+.tasks{padding-left:1.45rem}.tasks li::marker{font-weight:650;color:var(--accent)}
+@media print{body{background:#fff;color:#000}main{width:100%;margin:0}nav{display:none}section{break-inside:avoid}}
+
+.plot{margin:1rem 0}.plot canvas{display:block;width:100%;height:clamp(230px,48vw,365px);border:1px solid var(--line);border-radius:.5rem}.plot figcaption{margin-top:.45rem;color:var(--muted)}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:.5rem 1rem;margin:.75rem 0}
+.controls label{display:grid;gap:.2rem}.controls input{width:100%;margin:0;accent-color:var(--accent)}
+output{font-weight:650;color:var(--accent)}input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="course">CSCA · Урок 5</p>
+<h1>Функции и графики</h1>
+<p class="intro">Сегодня читаем и строим прямые и параболы, находим вершину и узнаём чётность по формуле и по графику. Рисуй оси и отмечай точки в GoodNotes или на бумаге.</p>
+<nav aria-label="Темы урока">
+<a href="#warmup">Разминка</a><a href="#line">Прямая</a><a href="#parabola">Парабола</a><a href="#shifts">Сдвиги</a><a href="#parity">Чётность</a><a href="#test">Мини-тест</a>
+</nav>
+</header>
+
+<section id="warmup">
+<h2>Разминка</h2>
+<p>Запиши по памяти квадрат суммы, квадрат разности и разность квадратов. Потом реши три задания.</p>
+<ol class="tasks">
+<li>Раскрой <span class="formula">(2x − 3)²</span>.</li>
+<li>Разложи <span class="formula">9x² − 16</span> на множители.</li>
+<li>Запиши <span class="formula">x² − 8x + 16</span> как квадрат двучлена.</li>
+</ol>
+<p><a href="../lesson-4-homework/">Домашка после урока 4</a></p>
+</section>
+
+<section id="line">
+<h2>График прямой</h2>
+<p>В записи <span class="formula">y = f(x)</span> число <span class="formula">f(2)</span> — значение y при x = 2. Чтобы проверить, лежит ли точка на графике, подставь её x в формулу и сравни результат с её y.</p>
+<p>В формуле <span class="formula">y = kx + b</span> число k показывает, на сколько меняется y, когда x увеличивается на 1. Число b — значение y при x = 0.</p>
+<figure class="plot">
+<canvas id="line-example" role="img" aria-label="График прямой y равно 2x минус 3, отмечены две точки">Прямая проходит через точки (0; −3) и (2; 1).</canvas>
+<figcaption><span class="formula">y = 2x − 3</span>. Какие координаты у отмеченных точек?</figcaption>
+</figure>
+<details>
+<summary>Разобрать пример</summary>
+<p>При x = 0 получаем y = −3, при x = 2 получаем y = 1. Через точки (0; −3) и (2; 1) проводим прямую. На два шага вправо приходится четыре шага вверх, поэтому <span class="formula">k = 4/2 = 2</span>.</p>
+</details>
+<ol class="tasks">
+<li>Для <span class="formula">f(x) = −2x + 4</span> найди <span class="formula">f(−1)</span> и <span class="formula">f(3)</span>. Лежит ли (3; −2) на графике?</li>
+<li>Построй <span class="formula">y = −x + 3</span> по двум точкам пересечения с осями.</li>
+<li>Найди уравнение прямой через (0; −2) и (3; 4).</li>
+</ol>
+</section>
+
+<section id="parabola">
+<h2>Парабола и её вершина</h2>
+<p>В записи <span class="formula">y = a(x − h)² + k</span> вершина находится в (h; k), а ось симметрии — вертикальная прямая <span class="formula">x = h</span>. При a &gt; 0 ветви направлены вверх, при a &lt; 0 — вниз.</p>
+<p>Найди вершину <span class="formula">y = x² − 6x + 5</span>. Каким числом надо дополнить <span class="formula">x² − 6x</span>, чтобы получился полный квадрат?</p>
+<details>
+<summary>Разобрать пример</summary>
+<p>Половина коэффициента при x равна −3. Добавляем 9 для полного квадрата и тут же вычитаем 9. Получаем <span class="formula">x² − 6x + 5 = (x − 3)² − 4</span>. Вершина (3; −4), ось симметрии <span class="formula">x = 3</span>.</p>
+</details>
+<ol class="tasks">
+<li>Для <span class="formula">y = (x + 2)² − 3</span> назови вершину, ось симметрии и направление ветвей.</li>
+<li>Выдели полный квадрат в <span class="formula">y = x² + 4x + 1</span> и найди вершину.</li>
+<li>Для <span class="formula">y = −(x − 1)² + 4</span> найди вершину и отметь две точки пересечения с осью x.</li>
+</ol>
+</section>
+
+<section id="shifts">
+<h2>Как сдвигается парабола</h2>
+<p>Серая парабола — <span class="formula">y = x²</span>. Меняй по одному параметру. Сначала сдвинь вершину вправо на 2, потом подними её на 2. После этого поменяй направление ветвей.</p>
+<div class="controls">
+<label>Сдвиг по x (h)<input id="shift-x" type="range" min="-3" max="3" value="0" step="1"></label>
+<label>Сдвиг по y (k)<input id="shift-y" type="range" min="-3" max="3" value="0" step="1"></label>
+<label><span><input id="flip" type="checkbox" style="width:auto"> Ветви вниз</span></label>
+</div>
+<p><output id="shift-value" for="shift-x shift-y flip">y = x². Вершина (0; 0).</output></p>
+<figure class="plot">
+<canvas id="shift-graph" role="img" aria-label="Исходная и сдвинутая параболы">Координаты вершины подписаны над графиком.</canvas>
+</figure>
+<ol class="tasks">
+<li>Опиши сдвиг <span class="formula">y = (x − 3)² + 2</span> относительно <span class="formula">y = x²</span>.</li>
+<li>Запиши формулу параболы с ветвями вверх и вершиной (−2; 3), полученной сдвигом <span class="formula">y = x²</span>.</li>
+<li>Нарисуй на одной сетке <span class="formula">y = x²</span> и <span class="formula">y = (x + 1)² − 2</span>. Отметь обе вершины.</li>
+</ol>
+</section>
+
+<section id="parity">
+<h2>Чётная, нечётная или ни та ни другая</h2>
+<p>Сначала проверь ОДЗ: если x допустим, то −x тоже должен быть допустим. Затем сравни <span class="formula">f(−x)</span>, <span class="formula">f(x)</span> и <span class="formula">−f(x)</span> на всей области определения.</p>
+<ul>
+<li><strong>Чётная (even).</strong> <span class="formula">f(−x) = f(x)</span>. График симметричен относительно оси y.</li>
+<li><strong>Нечётная (odd).</strong> <span class="formula">f(−x) = −f(x)</span>. График симметричен относительно начала координат.</li>
+</ul>
+<ol class="tasks">
+<li>Определи чётность <span class="formula">f(x) = x² + 3</span>.</li>
+<li>Определи чётность <span class="formula">f(x) = −3x</span>.</li>
+<li>Определи чётность <span class="formula">f(x) = (x − 2)²</span>. Сравни, например, <span class="formula">f(1)</span> и <span class="formula">f(−1)</span>.</li>
+<li>Дополнительно. Может ли <span class="formula">f(x) = √(x − 1)</span> быть чётной или нечётной? Начни с ОДЗ.</li>
+</ol>
+</section>
+
+<section id="test">
+<h2>Мини-тест на английском</h2>
+<p>5 минут. Запиши по одному шагу, который объясняет каждый ответ.</p>
+<ol class="tasks" lang="en">
+<li>Find the slope of the line shown below.
+<figure class="plot">
+<canvas id="test-graph" role="img" aria-label="Straight line with one marked point at x minus one, y three, and another at x three, y minus three">The line passes through (−1, 3) and (3, −3).</canvas>
+</figure>
+</li>
+<li>Find the vertex of <span class="formula">y = x² − 4x + 1</span>.</li>
+<li>Is <span class="formula">f(x) = x² − 4</span> even, odd, or neither? Use <span class="formula">f(−x)</span> to justify your answer.</li>
+</ol>
+</section>
+</main>
+<script>
+const axisBounds = {left: -5, right: 5, bottom: -5, top: 8};
+
+function drawPlot(canvas, curves, points = []) {
+  const box = canvas.getBoundingClientRect();
+  if (!box.width || !box.height) return;
+  const ratio = window.devicePixelRatio || 1;
+  canvas.width = Math.round(box.width * ratio);
+  canvas.height = Math.round(box.height * ratio);
+  const ctx = canvas.getContext('2d');
+  ctx.scale(ratio, ratio);
+  const {left, right, bottom, top} = axisBounds;
+  const pad = 24;
+  const scale = Math.min((box.width - 2*pad)/(right-left), (box.height - 2*pad)/(top-bottom));
+  const mapX = x => box.width/2 + x*scale;
+  const mapY = y => box.height/2 + ((top+bottom)/2-y)*scale;
+  const palette = getComputedStyle(canvas);
+  const color = key => palette.getPropertyValue(key).trim();
+  const segment = (x1,y1,x2,y2) => {
+    ctx.beginPath();
+    ctx.moveTo(mapX(x1),mapY(y1));
+    ctx.lineTo(mapX(x2),mapY(y2));
+    ctx.stroke();
+  };
+  ctx.font = '12px system-ui';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = color('--muted');
+  ctx.strokeStyle = color('--line');
+  for (let x=left; x<=right; x++) {
+    segment(x,bottom,x,top);
+    if (x!==0) ctx.fillText(x,mapX(x),mapY(0)+12);
+  }
+  for (let y=bottom; y<=top; y++) {
+    segment(left,y,right,y);
+    if (y!==0) ctx.fillText(y,mapX(0)-12,mapY(y));
+  }
+  ctx.strokeStyle = color('--muted');
+  segment(left,0,right,0);
+  segment(0,bottom,0,top);
+  ctx.fillText('x',mapX(right)+13,mapY(0));
+  ctx.fillText('y',mapX(0),mapY(top)-12);
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(mapX(left),mapY(top),(right-left)*scale,(top-bottom)*scale);
+  ctx.clip();
+  curves.forEach(([fn,ink,dashed]) => {
+    ctx.strokeStyle = color(ink);
+    ctx.lineWidth = 2.4;
+    ctx.setLineDash(dashed ? [5,4] : []);
+    ctx.beginPath();
+    for (let i=0; i<=400; i++) {
+      const x = left+(right-left)*i/400;
+      if (i===0) ctx.moveTo(mapX(x),mapY(fn(x)));
+      else ctx.lineTo(mapX(x),mapY(fn(x)));
+    }
+    ctx.stroke();
+  });
+  ctx.restore();
+  ctx.fillStyle = color('--accent');
+  points.forEach(([x,y]) => {
+    ctx.beginPath();
+    ctx.arc(mapX(x),mapY(y),4,0,2*Math.PI);
+    ctx.fill();
+  });
+}
+const shiftX=document.getElementById('shift-x');
+const shiftY=document.getElementById('shift-y');
+const flip=document.getElementById('flip');
+const shiftOutput=document.getElementById('shift-value');
+const shiftGraph=document.getElementById('shift-graph');
+const signed = n => n<0 ? ' − '+Math.abs(n) : n>0 ? ' + '+n : '';
+
+function drawShift() {
+  const h=Number(shiftX.value), k=Number(shiftY.value);
+  const a=flip.checked ? -1 : 1;
+  const inner=h===0 ? 'x' : '(x'+signed(-h)+')';
+  shiftOutput.textContent='y = '+(a<0?'−':'')+inner+'²'+signed(k)+'. Вершина ('+h+'; '+k+').';
+  drawPlot(shiftGraph,[[x=>x*x,'--muted',true],[x=>a*(x-h)**2+k,'--accent']],[[h,k]]);
+}
+function drawAll() {
+  drawPlot(document.getElementById('line-example'),[[x=>2*x-3,'--accent']],[[0,-3],[2,1]]);
+  drawShift();
+  drawPlot(document.getElementById('test-graph'),[[x=>3/2-3/2*x,'--accent']],[[-1,3],[3,-3]]);
+}
+[shiftX,shiftY,flip].forEach(control=>control.addEventListener('input',drawShift));
+const resize = new ResizeObserver(drawAll);
+document.querySelectorAll('canvas').forEach(canvas=>resize.observe(canvas));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',drawAll);
+drawAll();
+</script>
+</body>
+</html>
